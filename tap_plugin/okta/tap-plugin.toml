@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.1.3" # x-release-please-version
-requires_tap = ">=0.5.0"  # 0006_history_event_time depends on tap_grid 0024 (core v0.5.0: event time on history rows)
+requires_tap = ">=0.6.3"  # 0006_history_event_time depends on tap_grid 0024 (core v0.5.0: event time on history rows)
 slug = "okta"
 name = "TAP Okta"
 description = "Okta workforce identity as grid vocabulary: the org and the objects a FedRAMP operator answers for in it (users, groups, applications, authorization servers, identity providers, authenticators, policies, network zones, admin roles, API tokens, devices, log streams), with an org page."
@@ -71,4 +71,4 @@ okta_page = "grift/okta-page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core) + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "d8215ae9f47a04ca46d262129261a3e0ddbf7bb09a5a0bc572c8906ced00050b"
+sha256 = "e1cfc5d6da7bdb365b2a7ca9266b6f407b109666e9543b8b129c76f4e9a34461"
