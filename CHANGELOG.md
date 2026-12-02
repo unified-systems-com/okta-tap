@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/okta-tap/compare/v0.1.3...v0.2.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* restamp the /okta page GRIFT to spine and batch version 2
+* reset the schema to one 0001_baseline generated against tap v0.6.4
+* spec and README say what the 0.6.4 cut-over changed
+* drop the pre-reset migration chain ahead of the 0001_baseline
+* move onto tap v0.6.4: floor, workflow pins, identity_core v0.2.0
+
+### Features
+
+* drop the pre-reset migration chain ahead of the 0001_baseline ([3bb1752](https://github.com/unified-systems-com/okta-tap/commit/3bb17526e72db5c0caa5eaf74ccabd76fa938ec6))
+* move onto tap v0.6.4: floor, workflow pins, identity_core v0.2.0 ([361cffe](https://github.com/unified-systems-com/okta-tap/commit/361cffe679e4cf58a5d3638a48547adbf5663d72))
+* reset the schema to one 0001_baseline generated against tap v0.6.4 ([bbe7d5e](https://github.com/unified-systems-com/okta-tap/commit/bbe7d5e3f6cb615f540f4e41378f1d5311a65098))
+* restamp the /okta page GRIFT to spine and batch version 2 ([9847bb9](https://github.com/unified-systems-com/okta-tap/commit/9847bb90d5e7a3b8bfce8fe802846f54d2f37d51))
+* spec and README say what the 0.6.4 cut-over changed ([01850e3](https://github.com/unified-systems-com/okta-tap/commit/01850e3d69a3947cc8141a82f4e596f8e0804c31))
+
 ## [0.1.3](https://github.com/unified-systems-com/okta-tap/compare/v0.1.2...v0.1.3) (2026-11-25)
 
 
