@@ -14,6 +14,10 @@ It depends on identity_core for one type: an Okta authorization server `SERVES_I
 
 `specs/spec-okta-v0.md` (the requirements) and `specs/okta-corpus.md` (why these types and not others: sources, rejected candidates, gaps).
 
+## Requires
+
+tap v0.6.4 or later (`requires_tap = ">=0.6.4"`) and identity_core v0.2.0 or later. The schema is one `0001_baseline` generated against v0.6.4; the pre-0.6 migration chain is gone, so an install from before the 0.6 reset is reloaded rather than migrated.
+
 ## Stand it up
 
 From a TAP core checkout:

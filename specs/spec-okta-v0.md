@@ -142,14 +142,13 @@ policy_name, name`), `okta_network_zone`, `okta_trusted_origin`, `okta_admin_rol
 `okta_role_assignment`, `okta_api_token`, `okta_device` (key `org_name, okta_id`: only ever observed),
 `okta_log_stream`; the rest key on `org_name, name`. Every type carries `org_name`, `okta_id` (blank until
 observed, except the device); the vendor facts each carries are its article's
-Fields section. **No type has a free-form `configuration` or `tags` field**, the org included (`tags` was removed in migration `0004` because nothing read it: a shapeless map is the same unreviewed-blob risk as `configuration`): the records Okta keeps
+Fields section. **No type has a free-form `configuration` or `tags` field**, the org included (`tags` was dropped before the 0.6 reset because nothing read it: a shapeless map is the same unreviewed-blob risk as `configuration`): the records Okta keeps
 can carry secret material and personal data (an application's client secret, an identity provider's signing
 keys, a user's profile), and nothing here collects them, so only promoted columns are stored and a record
 cannot be passed through whole. Closed vocabularies (`status`, `sign_on_mode`, `policy_type`, `role_type`, ...) are JSON
 Schema enums checked against the Okta OpenAPI description dist/2026.08.4, each admitting blank as *not
 observed* except where the field is part of the key. `OktaPolicy` declares `EVALUATES_RULE__okta` as its
-one containment edge. Migration `0002_okta_corpus_v1`; `0003_drop_unused_configuration` removes the
-field. Icons: `static/okta/icons/okta-<type>.svg`.
+one containment edge. The schema is the one `0001_baseline` (§ Migrations). Icons: `static/okta/icons/okta-<type>.svg`.
 Articles: `tap_plugin/okta/domain/<type>.md`.
 
 #### Acceptance Criteria
@@ -217,9 +216,10 @@ wildcard so the substrate never depends on this plugin.
 `OktaUser.OUTBOUND_EDGES` declares `{"nodes": [{"type": "identity_core__human"}], "edges": [{"type":
 "HELD_BY_HUMAN__identity_core"}]}`. Under the permission union (`req-grid-edge-constraints-3`) this adds a
 permission and constrains nothing else: the okta edge files still permit the user's own edges.
-`identity_core` is already the plugin's one `depends_on` (a vocabulary dependency); the `ci` record pins
-it at `53da388b6f47590090ef3bdc8d98731acff4c8e2`, the commit of identity_core's `v0.1.3` tag, the first
-release carrying the human, and `depends_on` declares that release as the floor (`min_version = "0.1.3"`). This retired the corpus's own
+`identity_core` is already the plugin's one `depends_on` (a vocabulary dependency). The human first shipped
+in identity_core `v0.1.3`; the floor is now `min_version = "0.2.0"`, identity_core's first release on the tap
+0.6 reset, and the `ci` record pins it at `3a6a695c4ef2b7f3149bd46684c6210b99d0836f`, the commit of its
+`v0.2.0` tag. This retired the corpus's own
 `IDENTIFIES_PERSON__okta` (user → open target), which recorded the same relationship while no substrate
 owned a person type: two edges for one relationship is the one-edge-one-relationship defect. Email is not
 identity: the edge is drawn by whoever knows the match and records how in `matched_on`; nothing joins on
@@ -229,7 +229,7 @@ identity: the edge is drawn by whoever knows the match and records how in `match
 
 | ACID | Title | Status | Description | Notes |
 | --- | --- | :---: | --- | --- |
-| req-okta-person-1 | Declared On The User | Implemented | `OktaUser` declares `HELD_BY_HUMAN__identity_core` to `identity_core__human`; `identity_core` is in `depends_on` with `min_version = "0.1.3"`; `IDENTIFIES_PERSON__okta` is no longer shipped. | `test_person_link_is_declared` |
+| req-okta-person-1 | Declared On The User | Implemented | `OktaUser` declares `HELD_BY_HUMAN__identity_core` to `identity_core__human`; `identity_core` is in `depends_on` with `min_version = "0.2.0"`; `IDENTIFIES_PERSON__okta` is no longer shipped. | `test_person_link_is_declared` |
 | req-okta-person-2 | Written Through The Service Layer | Implemented | An Okta user writes the edge to a human with `matched_on`; an unknown property is refused (on a fresh pair). | `test_user_is_held_by_a_human`, `test_unknown_property_is_refused` |
 | req-okta-person-3 | Shared Account Recorded | Implemented | One Okta user may be held by two humans; both edges stand. | `test_shared_account_is_recorded` |
 
@@ -341,10 +341,11 @@ The in-package `ci` boot record (`req-boot-bootstrap-ci-record`) and the tests t
 
 #### Implementation
 
-`tap_plugin/okta/boot/ci.boot.json` installs identity_core (pinned at
-`53da388b6f47590090ef3bdc8d98731acff4c8e2`, the commit of its `v0.1.3` tag, the `depends_on` floor) and self, offline and credential-free, and seeds the plugin's
+`tap_plugin/okta/boot/ci.boot.json` installs identity_core (rev `v0.2.0`, pinned at
+`3a6a695c4ef2b7f3149bd46684c6210b99d0836f`, the commit of that tag, the `depends_on` floor) and self, offline and credential-free, and seeds the plugin's
 own GRIFT; the consumer flips self to editable. Tests: `test_okta_manifest.py` (`validate_plugin` at
-structure and strict), `test_okta_org.py`, `test_okta_corpus.py`, `test_okta_page.py`, `test_okta_person.py`.
+structure and strict), `test_okta_org.py`, `test_okta_corpus.py`, `test_okta_page.py`, `test_okta_person.py`,
+`test_okta_event_time.py`.
 
 #### Acceptance Criteria
 
@@ -444,6 +445,10 @@ agent integration (agents, agent pools, Kerberos SSO, password sync) until a con
 | ACID | Title | Status | Description | Notes |
 | --- | --- | :---: | --- | --- |
 | req-okta-nongoals-1 | None Shipped | Implemented | No type or edge in the manifest models any of the above. | |
+
+## Migrations
+
+The schema is one migration, `migrations/0001_baseline.py`, generated by `makemigrations` from the models against tap v0.6.4. tap 0.6.0 restarted every migration chain at one `0001_baseline` (tap#1397, `specs/spec-tap-boot-v0.md` § Migration Reset To One Baseline) and its schema floor preflight refuses a plugin that carries migrations with no `0001_baseline` (`req-boot-schema-floor-6`), so the pre-reset chain (`0001_initial` through `0006_history_event_time`) was removed. That chain carried no data migration, raw SQL or extension: `0002_okta_corpus_v1` added the corpus types' tables and seeded no rows, so nothing it did has to move to a GRIFT bundle or boot step. The plugin's only seeded content, the `/okta` page, already comes from its own GRIFT (`grift/okta-page.grift.json`, the `ci` record's `seed-plugin` step). An install on the old chain is reloaded, not migrated. The manifest floor is `requires_tap >= 0.6.4`, and the reusable-workflow pins in `.github/workflows/` sit on the v0.6.4 release commit with it. The plugin ships no collector (`req-okta-collector` is Backlog), so the 0.6 run-configuration and 0.6.4 run-report contracts do not apply to it yet; the collector is built against them when it lands.
 
 ## Model catalog
 
