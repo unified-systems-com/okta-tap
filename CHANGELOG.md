@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/unified-systems-com/okta-tap/compare/v0.2.0...v0.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/okta-tap/issues/1760)) ([eca16a9](https://github.com/unified-systems-com/okta-tap/commit/eca16a9b53f736e65ff69ede97dcb805e290d893))
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/okta-tap/issues/1760)) ([ca4c63e](https://github.com/unified-systems-com/okta-tap/commit/ca4c63eeb2f315c14fe59c4112e8e2e189a6f90d))
+
 ## [0.2.0](https://github.com/unified-systems-com/okta-tap/compare/v0.1.3...v0.2.0) (2026-12-02)
 
 
