@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.1" # x-release-please-version
+plugin_version = "0.3.0" # x-release-please-version
 requires_tap = ">=0.10.0-rc.1"  # tap 0.10 is a breaking release: it boots fresh grids only, and it requires install.offline in boot records and at_most_one_live_per_source on edge types (unified-systems-com/tap#1760)
 slug = "okta"
 name = "TAP Okta"
@@ -71,4 +71,4 @@ okta_page = "grift/okta-page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core) + self; population is seed-only: no credential and no third-party call. The consumer flips self to editable."
-sha256 = "52841e01092f7c50c532481c3c7af30cc068ef1d010410d31724ce2202cbf015"
+sha256 = "e8bf1e617c8ff21c73a74f4a5846cf7d0df5f94f71d672e40b2b6b9102564f8f"
