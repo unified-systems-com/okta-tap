@@ -17,5 +17,6 @@
         "description": "The rule's position (1 first). Mirrors the rule's own priority field so a traversal can order without a join."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

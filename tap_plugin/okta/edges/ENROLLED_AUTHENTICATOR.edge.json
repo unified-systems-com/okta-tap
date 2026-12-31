@@ -43,5 +43,6 @@
     "shape": "interval",
     "start": "created_at",
     "kind": "created"
-  }
+  },
+  "at_most_one_live_per_source": false
 }

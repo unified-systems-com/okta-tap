@@ -23,5 +23,6 @@
   ],
   "targets": [
     "okta__okta_org"
-  ]
+  ],
+  "at_most_one_live_per_source": false
 }

@@ -14,5 +14,6 @@
     "okta__okta_policy",
     "okta__okta_admin_role",
     "okta__okta_device"
-  ]
+  ],
+  "at_most_one_live_per_source": false
 }

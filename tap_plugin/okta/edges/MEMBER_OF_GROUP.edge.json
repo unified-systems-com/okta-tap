@@ -23,5 +23,6 @@
         "description": "What maintains the membership. Absent means not observed, never 'manual'."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

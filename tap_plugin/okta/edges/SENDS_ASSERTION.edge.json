@@ -25,5 +25,6 @@
         "description": "Where the assertion is sent: the SAML ACS URL or the OIDC redirect URI."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

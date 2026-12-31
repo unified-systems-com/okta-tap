@@ -9,5 +9,6 @@
   ],
   "targets": [
     "okta__okta_role_assignment"
-  ]
+  ],
+  "at_most_one_live_per_source": false
 }

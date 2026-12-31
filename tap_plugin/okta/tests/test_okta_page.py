@@ -131,7 +131,7 @@ def _seed_org(s: _Seed) -> None:
         # Each org sends its users to its own Duo application, held by its own Duo account.
         for org in ("acme", "other"):
             s.node(f"{org}-duo-account", "duo__duo_account", name=f"{org} Duo")
-            s.node(f"{org}-duo-app", "duo__duo_application", name=f"Okta ({org})", integration_type="okta")
+            s.node(f"{org}-duo-app", "duo__duo_application", account_name=f"{org} Duo", name=f"Okta ({org})", integration_type="okta")
             s.edge(i[f"{org}-duo-account"], i[f"{org}-duo-app"], "HOLDS_ACCOUNT_OBJECT__duo")
             s.edge(i[org], i[f"{org}-duo-app"], "REQUESTS_SECOND_FACTOR__duo", {"mechanism": "universal_prompt"})
 
