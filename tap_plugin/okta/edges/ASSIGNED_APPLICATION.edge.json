@@ -30,5 +30,6 @@
         "description": "Okta's assignment status (ACTIVE, PROVISIONED, ...)."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

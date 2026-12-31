@@ -9,5 +9,6 @@
     "okta__okta_resource_set",
     "okta__okta_group",
     "okta__okta_application"
-  ]
+  ],
+  "at_most_one_live_per_source": false
 }

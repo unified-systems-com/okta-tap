@@ -42,8 +42,8 @@ def test_person_link_is_declared() -> None:
     assert declared == {(HELD, HUMAN)}
     manifest = tomllib.loads((PKG / "tap-plugin.toml").read_text())
     deps = {d["slug"]: d for d in manifest.get("depends_on", [])}
-    # The floor is identity_core's release on the tap v0.7.1 fleet floor (the human first shipped in 0.1.3).
-    assert deps["identity_core"].get("min_version") == "0.2.1"
+    # The floor is identity_core's release on tap 0.10 (the human first shipped in 0.1.3).
+    assert deps["identity_core"].get("min_version") == "0.3.0"
     assert "IDENTIFIES_PERSON__okta" not in manifest["edges"]
     assert not (PKG / "edges" / "IDENTIFIES_PERSON.edge.json").exists()
 

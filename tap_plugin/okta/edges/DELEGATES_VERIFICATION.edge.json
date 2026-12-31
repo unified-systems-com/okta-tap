@@ -25,5 +25,6 @@
         "description": "The verifier's API host (for Duo, api-XXXXXXXX.duosecurity.com or a Duo Federal host)."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }

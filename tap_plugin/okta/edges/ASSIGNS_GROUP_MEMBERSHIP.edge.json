@@ -24,5 +24,6 @@
         "description": "RULE for a group rule; for an IdP, Okta's policy.provisioning.groups.action: ASSIGN (at JIT only), APPEND (add on every sign-in), SYNC (add and remove to match the assertion)."
       }
     }
-  }
+  },
+  "at_most_one_live_per_source": false
 }
