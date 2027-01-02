@@ -16,7 +16,7 @@ It depends on identity_core for one type: an Okta authorization server `SERVES_I
 
 ## Requires
 
-tap v0.10.0-rc.1 or later (`requires_tap = ">=0.10.0-rc.1"`) and identity_core v0.3.0 or later. tap 0.10 is a breaking release that boots fresh grids only. The schema is `0001_baseline`, generated against v0.6.4, plus `0002_history_subject_index` for tap 0.10; the pre-0.6 migration chain is gone, so an install from before the 0.6 reset is reloaded rather than migrated.
+tap v0.10.0 or later (`requires_tap = ">=0.10.0"`) and identity_core v0.3.0 or later. tap 0.10 is a breaking release that boots fresh grids only. The schema is `0001_baseline`, generated against v0.6.4, plus `0002_history_subject_index` for tap 0.10; the pre-0.6 migration chain is gone, so an install from before the 0.6 reset is reloaded rather than migrated.
 
 ## Stand it up
 
