@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/okta-tap/compare/v0.3.0...v0.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* require tap 0.10.0 ([36fa1e7](https://github.com/unified-systems-com/okta-tap/commit/36fa1e78171a7fda1032e795b07e165e5ab234b8))
+* require tap 0.10.0 ([dcdf94d](https://github.com/unified-systems-com/okta-tap/commit/dcdf94d2ea6356033e916faaf56b9347b504272b))
+
 ## [0.3.0](https://github.com/unified-systems-com/okta-tap/compare/v0.2.1...v0.3.0) (2026-12-31)
 
 
